@@ -1,9 +1,6 @@
-import { makeWsUrlWithToken } from '@/lib/utils';
-import type { GameState, UserResponse } from '@/types';
-import { useEffect, useRef, useState, useCallback } from 'react';
-
-export const teamColors = ['blue', 'red'] as const;
-export type TeamColors = (typeof teamColors)[number];
+import { makeWsUrlWithToken } from "@/lib/utils";
+import type { GameState, UserResponse } from "@/types";
+import { useEffect, useRef, useState, useCallback } from "react";
 
 // --- Server -> Client events ---
 export interface ServerEventMap {
@@ -48,7 +45,7 @@ type Options = {
 // Generic hook: TIn = client->server, TOut = server->client
 export function useWebSocket<
   TIn extends { type: string },
-  TOut extends { type: string }
+  TOut extends { type: string },
 >(options: Options) {
   const {
     user,
@@ -85,7 +82,7 @@ export function useWebSocket<
     };
 
     ws.onerror = (err) => {
-      console.error('WebSocket error:', err);
+      console.error("WebSocket error:", err);
       ws.close();
     };
 
@@ -95,7 +92,7 @@ export function useWebSocket<
         console.log(JSON.parse(event.data));
         setLastMessage(data);
       } catch {
-        console.warn('Invalid WS message:', event.data);
+        console.warn("Invalid WS message:", event.data);
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -106,7 +103,7 @@ export function useWebSocket<
     if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
       wsRef.current.send(JSON.stringify(msg));
     } else {
-      console.warn('WebSocket not connected');
+      console.warn("WebSocket not connected");
     }
   }, []);
 
@@ -114,7 +111,7 @@ export function useWebSocket<
     if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
       wsRef.current.close();
     } else {
-      console.warn('WebSocket not connected');
+      console.warn("WebSocket not connected");
     }
   }, []);
 

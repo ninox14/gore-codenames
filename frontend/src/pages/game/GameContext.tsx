@@ -19,6 +19,7 @@ type GameContextType = {
   close: UseWebsockets["close"];
 };
 // FIXME: find out if react fast refresh works like it supposed to
+// eslint-disable-next-line react-refresh/only-export-components
 export const GameContext = createContext<GameContextType>({
   isConnected: false,
   send: () => {},

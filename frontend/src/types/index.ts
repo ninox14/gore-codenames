@@ -11,9 +11,8 @@ export type NewGameResponse = {
 
 // --- Core game state types (mirroring Go structs) ---
 // TODO: Remove this after usage
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const teamColors = ['red', 'blue'] as const;
-type TeamColor = (typeof teamColors)[number];
+export const teamColors = ["red", "blue"] as const;
+export type TeamColor = (typeof teamColors)[number];
 
 export interface GameStatePlayer {
   id: string; // uuid

@@ -9,7 +9,7 @@ function Header() {
   const { gameId } = useParams();
 
   return (
-    <header className="flex h-12 items-center justify-between px-5">
+    <header className="flex h-12 items-center justify-between bg-black px-5 text-gray-200">
       <Link className="block text-2xl font-bold" to={"/game"}>
         Game
       </Link>
